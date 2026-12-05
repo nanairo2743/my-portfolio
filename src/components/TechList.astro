@@ -1,0 +1,40 @@
+---
+import { icons, type IconKey } from "../lib/icons";
+import Icon from "./Icon.astro";
+
+interface Props {
+  techs: IconKey[];
+  showLabels?: boolean;
+}
+
+const { techs, showLabels = false } = Astro.props;
+---
+
+{techs.length > 0 && (
+  <ul aria-label="使用技術" role="list">
+    {techs.map((iconKey) => (
+      <li>
+        <Icon iconKey={iconKey} decorative={showLabels} />
+        {showLabels && <span>{icons[iconKey].name}</span>}
+      </li>
+    ))}
+  </ul>
+)}
+
+<style>
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-3);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--font-small);
+  }
+</style>

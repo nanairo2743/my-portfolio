@@ -1,0 +1,208 @@
+---
+import { getCollection, render } from "astro:content";
+import DatedItem from "../components/DatedItem.astro";
+import ExternalLink from "../components/ExternalLink.astro";
+import Icon from "../components/Icon.astro";
+import WorkCard from "../components/WorkCard.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SectionLayout from "../layouts/SectionLayout.astro";
+import { icons } from "../lib/icons";
+import { getAbout } from "../lib/profile";
+import { getPublishedWorks } from "../lib/works";
+
+const [about, links, awards, skills, works, jobs, experiences] = await Promise.all([
+  getAbout(),
+  getCollection("links"),
+  getCollection("awards"),
+  getCollection("skills"),
+  getPublishedWorks(),
+  getCollection("jobs"),
+  getCollection("experiences"),
+]);
+
+awards.sort((a, b) => b.data.date.localeCompare(a.data.date));
+jobs.sort((a, b) => b.data.start.localeCompare(a.data.start));
+experiences.sort((a, b) => b.data.start.localeCompare(a.data.start));
+
+const { name, handle } = about.data;
+const { Content } = await render(about);
+---
+
+<BaseLayout title={`${name} (${handle})`} description={`${name}（${handle}）のポートフォリオ`}>
+  <SectionLayout id="about" title={name} level={1}>
+    <div class="intro"><Content /></div>
+  </SectionLayout>
+
+  <SectionLayout id="links" title="Links">
+    <ul class="links" role="list">
+      {links.map(({ data }) => (
+        <li>
+          <Icon iconKey={data.iconKey} decorative />
+          <ExternalLink href={data.url}>{data.name}</ExternalLink>
+        </li>
+      ))}
+    </ul>
+  </SectionLayout>
+
+  <SectionLayout id="awards" title="Awards">
+    <ul class="dated" role="list">
+      {awards.map(({ data }) => <DatedItem {...data} />)}
+    </ul>
+  </SectionLayout>
+
+  <SectionLayout id="skills" title="Skills">
+    <ul class="skills" role="list">
+      {skills.map(({ data: { iconKey } }) => (
+        <li>
+          <Icon iconKey={iconKey} decorative />
+          <span>{icons[iconKey].name}</span>
+        </li>
+      ))}
+    </ul>
+  </SectionLayout>
+
+  <SectionLayout id="works" title="Works">
+    <div class="works">
+      {works.map((work) => <WorkCard work={work} />)}
+    </div>
+  </SectionLayout>
+
+  <SectionLayout id="jobs" title="Jobs">
+    <ul class="dated" role="list">
+      {jobs.map(({ data: { start, ...data } }) => <DatedItem date={start} {...data} ongoing />)}
+    </ul>
+  </SectionLayout>
+
+  <SectionLayout id="experiences" title="Experiences">
+    <ul class="experiences" role="list">
+      {experiences.map(({ data }) => (
+        <li>
+          <p class="period">
+            <time datetime={data.start}>{data.start.replace("-", ".")}</time>
+            {data.end !== data.start && (
+              <> ～ {data.end ? <time datetime={data.end}>{data.end.replace("-", ".")}</time> : "現在"}</>
+            )}
+          </p>
+          <h3>{data.description}</h3>
+          {data.organization && (
+            <p class="organization">
+              {data.url ? <ExternalLink href={data.url}>{data.organization}</ExternalLink> : data.organization}
+            </p>
+          )}
+          {data.overview && <p>{data.overview}</p>}
+        </li>
+      ))}
+    </ul>
+  </SectionLayout>
+</BaseLayout>
+
+<style>
+  .intro {
+    max-inline-size: var(--reading-width);
+    line-height: 1.9;
+  }
+
+  .intro :global(p + p) {
+    margin-block-start: var(--space-4);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+  }
+
+  .links li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-inline-size: 0;
+  }
+
+  .dated,
+  .experiences {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .skills li {
+    --icon-size: 2rem;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--space-2);
+    min-block-size: 6rem;
+    padding: var(--space-2);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    text-align: center;
+    font-size: var(--font-small);
+  }
+
+  .works {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 45rem) {
+    .works {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .experiences {
+    gap: 0;
+    margin-inline-start: var(--space-2);
+  }
+
+  .experiences li {
+    position: relative;
+    padding: 0 0 var(--space-5) var(--space-5);
+    border-inline-start: 1px solid var(--color-accent);
+  }
+
+  .experiences li:last-child {
+    padding-block-end: 0;
+    border-color: transparent;
+  }
+
+  .experiences li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--space-1);
+    inset-inline-start: calc(-1 * var(--space-2));
+    inline-size: var(--space-4);
+    block-size: var(--space-4);
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    background: var(--color-bg);
+  }
+
+  .period {
+    color: var(--color-muted);
+    font-size: var(--font-small);
+  }
+
+  .organization {
+    color: var(--color-accent);
+  }
+
+  .experiences h3 {
+    margin-block: var(--space-1);
+    font-size: var(--font-large);
+  }
+</style>

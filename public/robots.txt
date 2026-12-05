@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nanairo-portfolio.nanairo2743.workers.dev/sitemap-index.xml

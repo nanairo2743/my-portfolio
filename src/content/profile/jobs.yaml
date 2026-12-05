@@ -6,11 +6,12 @@
   description: ホールスタッフ
 - id: dohtonbori
   start: "2022-11"
+  end: "2026-03"
   type: アルバイト
   title: 道とん堀
   description: キッチンスタッフ
 - id: litalico-wonder
-  start: "2024-11"
+  start: "2024-10"
   type: アルバイト
   title: LITALICOワンダー
-  description: scratch講師
+  description: 子ども向けプログラミング教室の講師（Scratch・Unity など）

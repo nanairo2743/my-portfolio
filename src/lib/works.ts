@@ -11,7 +11,7 @@ export async function getPublishedWorks() {
   const works = await getCollection("works", ({ data }) => !data.draft);
   return works.sort((a, b) =>
     Number(b.data.featured) - Number(a.data.featured) ||
-    b.data.date.getTime() - a.data.date.getTime() ||
+    b.data.date.localeCompare(a.data.date) ||
     a.id.localeCompare(b.id)
   );
 }

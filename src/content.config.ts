@@ -19,7 +19,7 @@ const works = defineCollection({
     title: text,
     summary: text,
     category: z.enum(["hackathon", "conference", "research", "personal"]),
-    date: day,
+    date: z.union([month, z.iso.date()]),
     techs: z.array(iconKey),
     thumbnail: image().optional(),
     thumbnailAlt: text.optional(),

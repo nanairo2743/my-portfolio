@@ -1,12 +1,18 @@
-- id: giiku-caravan
-  date: "2023-11"
-  title: 技育CANPキャラバン
-  type: 企業賞
-  description: 麻雀センシング
-  url: https://x.com/geek_pjt/status/1725814437653938213
+- id: hcg-symposium-2025
+  date: "2025-12"
+  title: HCGシンポジウム2025
+  type: 特集テーマセッション賞
+  description: UWB・VIO・PDRの切り替えによる位置推定
+  url: https://www.hcg-ieice.org/hcg-symposium/2025/
 - id: open-hack-u-2024
   date: "2024-08"
-  title: Open hack U 2024 TOKYO
+  title: Open Hack U 2024 TOKYO vol.2
   type: 優秀賞
   description: うたまっち
   url: https://hacku.yahoo.co.jp/hacku2024_tokyo2/
+- id: giiku-caravan
+  date: "2023-11"
+  title: 技育CAMPキャラバン
+  type: 企業賞
+  description: 麻雀センシング
+  url: https://x.com/geek_pjt/status/1725814437653938213

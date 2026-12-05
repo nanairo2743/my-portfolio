@@ -1,4 +1,5 @@
 import {
+  siAstro,
   siBiome,
   siC,
   siCloudflare,
@@ -46,12 +47,14 @@ import {
   siThreedotjs,
   siTrpc,
   siTypescript,
+  siUnity,
   siVite,
   siVitest,
   siX,
 } from "simple-icons";
 
 export const icons = {
+  astro: { name: "Astro", icon: siAstro },
   biome: { name: "Biome", icon: siBiome },
   c: { name: "C言語", icon: siC },
   cloudflare: { name: "Cloudflare", icon: siCloudflare },
@@ -70,6 +73,7 @@ export const icons = {
   hono: { name: "Hono", icon: siHono },
   html: { name: "HTML", icon: siHtml5 },
   instagram: { name: "Instagram", icon: siInstagram },
+  java: { name: "Java", badge: "J" },
   javascript: { name: "JavaScript", icon: siJavascript },
   jupyter: { name: "Jupyter", icon: siJupyter },
   jest: { name: "Jest", icon: siJest },
@@ -99,6 +103,7 @@ export const icons = {
   threejs: { name: "Three.js", icon: siThreedotjs },
   typescript: { name: "TypeScript", icon: siTypescript },
   trpc: { name: "trpc", icon: siTrpc },
+  unity: { name: "Unity", icon: siUnity },
   vite: { name: "Vite", icon: siVite },
   vitest: { name: "Vitest", icon: siVitest },
   x: { name: "X", icon: siX },

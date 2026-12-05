@@ -1,26 +1,22 @@
 ---
 title: うたまっち
-summary: 複数人のプレイリストの曲を１つにまとめて、一覧で表示し、重複している曲の数が表示されます。
+summary: 複数人のプレイリストの曲を1つにまとめて一覧表示し、何人が知っている曲かを表示する Web アプリ。
 category: hackathon
-date: "2025-01-22"
-techs: [python, react, vite, spotify]
+date: "2024-08"
+techs: [typescript, react, vite, python, spotify]
 thumbnail: "../../assets/works/utamatch.png"
 thumbnailAlt: うたまっちの画面
-award: Open Hack U 2024 TOKYO 優秀賞
+award: Open Hack U 2024 TOKYO vol.2 優秀賞
+featured: true
+links:
+  - label: フロントエンドのリポジトリ
+    url: https://github.com/kajiLabTeam/openHackU2024_front
 ---
 
 ## 概要
-- 複数人のプレイリストの曲を１つにまとめて、一覧で表示し、重複している曲の数が表示されます。使用場面は、複数人でカラオケで歌う曲を迷ったときです。うたまっちを使えば、ある曲を何人のが知っているかがわかります。
 
-## なぜこれを作ったのか
-- HackUで勝つために今までにないアイデアをだしたくて考えた
-- カラオケが好きだったが一緒に行った相手が普段何聞くか分からずどんな曲が盛り上がるのかを知りたかった
+複数人のプレイリストの曲を1つにまとめて一覧表示し、何人が知っている曲かを表示する Web アプリ。カラオケで歌う曲に迷う場面を想定。
 
-## 使用技術
-- python
-- react
-- vite
-- spotifyapi
+## 担当
 
-## リポジトリ
-- [うたまっち_front](https://github.com/kajiLabTeam/openHackU2024_front)
+5人チームでフロントエンドの実装と意見の整理を担当。

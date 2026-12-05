@@ -1,6 +1,6 @@
 # P3 掲載内容の最新化
 
-状態: 未着手
+状態: 完了（未コミット）
 
 ## 目的
 `src/content/` の旧データ（2025-01 時点）を、本人確認済みの最新内容（2026-12-05）に置き換える。
@@ -82,9 +82,11 @@ html, css, javascript, typescript, react, vite, astro, python, c, java, unity, g
 - 依存の追加、コミット
 
 ## 受け入れ条件
-- [ ] `npm run build` / `npm run check` / `npm run lint` が通る
-- [ ] `dist/works/` に上記 5 作品のページが生成される
-- [ ] `grep -r "福光\|502-\|GPA\|インターン\|nextjs" src/content` がヒットしない
+- [x] `npm run build` / `npm run check` / `npm run lint` が通る
+- [x] `dist/works/` に上記 5 作品のページが生成される
+- [x] `grep -r "福光\|502-\|GPA\|インターン\|nextjs" src/content` がヒットしない
+
+作品の日付スキーマに年月を追加し、指定された年月をその精度のまま表示した。Java は既存のテキスト表示を使用した。生成 HTML で作品・受賞歴・職歴・経歴の表示順も確認した。ローカル検証ではサンドボックスの書き込み制限に合わせ、ビルドと型検査で `ASTRO_TELEMETRY_DISABLED=1` を指定した。
 
 ## 表示の調整（P1 確認時に Claude が見つけたもの）
 - Experiences が時系列順に並んでいない。Jobs と同じく **開始日の新しい順** にソートする（Awards も新しい順）。

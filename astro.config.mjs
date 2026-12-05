@@ -26,8 +26,8 @@ const externalLinks = {
 };
 
 export default defineConfig({
-  // TODO: 公開先が決まったら本番 URL に変更する。
-  site: "https://example.com",
+  // TODO: カスタムドメインを決めたら変更する。
+  site: "https://nanairo-portfolio.nanairo2743.workers.dev",
   output: "static",
   integrations: [sitemap()],
   markdown: {

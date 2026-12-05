@@ -20,6 +20,10 @@ const [about, links, awards, skills, works, jobs, experiences] = await Promise.a
   getCollection("experiences"),
 ]);
 
+awards.sort((a, b) => b.data.date.localeCompare(a.data.date));
+jobs.sort((a, b) => b.data.start.localeCompare(a.data.start));
+experiences.sort((a, b) => b.data.start.localeCompare(a.data.start));
+
 const { name, handle } = about.data;
 const { Content } = await render(about);
 ---
@@ -75,8 +79,9 @@ const { Content } = await render(about);
         <li>
           <p class="period">
             <time datetime={data.start}>{data.start.replace("-", ".")}</time>
-            {" ～ "}
-            {data.end ? <time datetime={data.end}>{data.end.replace("-", ".")}</time> : "現在"}
+            {data.end !== data.start && (
+              <> ～ {data.end ? <time datetime={data.end}>{data.end.replace("-", ".")}</time> : "現在"}</>
+            )}
           </p>
           <h3>{data.description}</h3>
           {data.organization && (

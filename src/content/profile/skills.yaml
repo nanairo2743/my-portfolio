@@ -10,11 +10,17 @@
   iconKey: react
 - id: vite
   iconKey: vite
-- id: nextjs
-  iconKey: nextjs
+- id: astro
+  iconKey: astro
 - id: python
   iconKey: python
 - id: c
   iconKey: c
+- id: java
+  iconKey: java
+- id: unity
+  iconKey: unity
+- id: git
+  iconKey: git
 - id: github
   iconKey: github

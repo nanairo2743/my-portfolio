@@ -21,9 +21,9 @@
 | P0 | AGENTS.md / CLAUDE.md / roadmap / タスク票テンプレート / security.md | Claude | 完了 |
 | P1 | （タスク票 P1-astro-migration で P2 と一体で実施）Astro への移行: ルートに Astro プロジェクトを作り、旧コードを `legacy/` に退避。既存セクション（About / Links / Awards / Skills / Works / Experiences / Products）とデザインを移植 | Codex | 完了（未コミット） |
 | P2 | コンテンツ層: content collections（zod スキーマ）、作品一覧と `/works/[slug]` 詳細、404、Markdown サニタイズ | Codex | 完了（未コミット） |
-| P3 | 最新情報の反映: Vault から掲載文を下書き → 本人確認 → `src/content/` に反映 | Claude 下書き / Codex 反映 | 未着手 |
+| P3 | 最新情報の反映: Vault から掲載文を下書き → 本人確認 → `src/content/` に反映 | Claude 下書き / Codex 反映 | 完了（未コミット） |
 | P4 | 見た目と品質: レスポンシブ、ダークモード、a11y、reduced-motion、OGP / meta / sitemap、`_headers` | Codex（Claude が実画面確認） | 未着手 |
-| P5 | 公開: wrangler 設定、GitHub Actions（CI: build/check/lint/audit、main で deploy）。初回デプロイは本人確認後 | Codex + 本人（ログイン・トークン） | 未着手 |
+| P5 | 公開設定: Wrangler、GitHub Actions での品質検査（build/check/lint/audit）、Dependabot。公開は本人の端末から Wrangler の OAuth 認証で実施 | Codex + 本人（ログイン・公開） | 完了（未コミット） |
 | P6 | 編集権限の固め: GitHub ブランチ保護、（希望があれば）`/admin` ブラウザ編集画面 + Cloudflare Access | 本人 + Claude | 未着手 |
 | P7 | 後片付け: `legacy/` 削除、README 整備 | Codex | 未着手 |
 
@@ -31,4 +31,3 @@
 
 - カスタムドメインを使うか（使わなければ `*.workers.dev`）
 - `/admin`（ブラウザから Markdown を編集する画面）が必要か。不要なら GitHub 上 / ローカルで編集する運用だけにする
-- 作品ごとの掲載可否・リポジトリ URL の公開可否（P3 の下書きで一覧にして確認する）

@@ -6,9 +6,9 @@
 
 | 脅威 | 対策 |
 |---|---|
-| 他人がサイトの内容を書き換える | 公開サイトは静的ファイルのみで、書き込み口が存在しない。内容の変更経路は GitHub `main` → CI → Cloudflare だけ |
+| 他人がサイトの内容を書き換える | 公開サイトは静的ファイルのみで、書き込み口が存在しない。本人が GitHub の `main` にマージした内容を端末から Cloudflare にデプロイする |
 | GitHub 経由での改ざん | リポジトリの書き込み権限は本人のみ（コラボレーターなし）。`main` にブランチ保護（force push / 削除禁止、CI 必須）。本人アカウントは 2FA 必須 |
-| デプロイ経路の乗っ取り | Cloudflare API トークンは「Workers Scripts: Edit」の最小権限・このアカウント限定で発行し、GitHub Actions の Environment secret（`production`、`main` のみ）に保存。PR（fork 含む）からは deploy ジョブを動かさない |
+| デプロイ経路の乗っ取り | 本人の端末で Wrangler の OAuth 認証を行う。GitHub Actions は品質検査専用で、`contents: read` 権限で実行する。Cloudflare の API トークンは GitHub に登録しない |
 | `/admin` 編集画面への不正アクセス（作る場合） | Cloudflare Access で本人のメールアドレスだけ許可（One-time PIN または GitHub IdP）。さらに CMS からのコミットには本人の GitHub 権限が必要なので二重に守られる |
 | XSS（Markdown 本文の生 HTML） | ビルド時に rehype-sanitize でサニタイズ。CSP で inline script と外部スクリプトを禁止 |
 | クリックジャッキング | `X-Frame-Options: DENY` と CSP `frame-ancestors 'none'` |
@@ -35,6 +35,5 @@
 ## 3. 本人が行う設定（P5 / P6）
 
 - [ ] GitHub: 2FA 有効、コラボレーターなしの確認、`main` のブランチ保護
-- [ ] GitHub: Environment `production` を作り、`CLOUDFLARE_API_TOKEN` と `CLOUDFLARE_ACCOUNT_ID` を登録
-- [ ] Cloudflare: 最小権限の API トークン発行
+- [ ] 初回公開: [README の公開手順](../README.md#公開手順)に沿って本人の端末で Wrangler の OAuth 認証とデプロイを実施
 - [ ] （`/admin` を作る場合）Cloudflare Zero Trust で Access アプリを作り、本人メールのみ許可

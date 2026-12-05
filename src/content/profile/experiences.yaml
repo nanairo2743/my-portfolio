@@ -1,22 +1,36 @@
 - id: high-school
-  description: 岐阜県立岐阜商業高校入学
+  description: 岐阜県立岐阜商業高校
   start: "2019-04"
   end: "2022-03"
-  overview: 情報科学科
+  overview: 情報処理科
 - id: bookkeeping
-  description: 日商簿記2級合格
+  description: 日商簿記2級 合格
   start: "2021-03"
   end: "2021-03"
 - id: information-technology-engineer
-  description: 基本情報技術者試験合格
+  description: 基本情報技術者試験 合格
   start: "2021-04"
   end: "2021-04"
 - id: ait
-  description: 愛知工業大学 入学
-  organization: AIT
+  description: 愛知工業大学
   start: "2022-04"
-  overview: 情報科学部 情報科学科 コンピューターシステム専攻
+  end: "2026-03"
+  overview: 情報科学部 情報科学科 コンピュータシステム専攻
 - id: kaji-lab
-  description: 梶研究室 参加
-  organization: 梶研
+  description: 梶研究室 配属
   start: "2024-05"
+  end: "2024-05"
+- id: australia
+  description: オーストラリア 語学留学
+  start: "2025-03"
+  end: "2025-03"
+  overview: 1か月
+- id: xdr-challenge-2025
+  description: xDR Challenge 2025 出場
+  start: "2025-09"
+  end: "2025-09"
+  overview: チームリーダー兼実装担当
+- id: ait-graduate-school
+  description: 愛知工業大学大学院
+  start: "2026-04"
+  overview: 経営情報科学研究科 経営情報科学専攻（修士課程）

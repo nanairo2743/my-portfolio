@@ -1,6 +1,6 @@
 # P5 デプロイ設定と CI
 
-状態: 未着手
+状態: 完了（未コミット）
 
 ## 目的
 Cloudflare Workers Static Assets で公開できるようにし、GitHub Actions で品質検査を自動化する。
@@ -29,5 +29,9 @@ Cloudflare Workers Static Assets で公開できるようにし、GitHub Actions
 - 実際のデプロイ、GitHub の設定変更、コミット
 
 ## 受け入れ条件
-- [ ] `npm run build` / `npm run check` / `npm run lint` が通る
-- [ ] `npx wrangler deploy --dry-run` が成功する
+- [x] `npm run build` / `npm run check` / `npm run lint` が通る
+- [x] `npx wrangler deploy --dry-run` が成功する
+
+Node 24 で検証し、Wrangler 4.171.0 が静的ファイル 27 件を読み込んで dry-run を正常終了した。ビルドと型検査では `ASTRO_TELEMETRY_DISABLED=1` を指定した。CI と Dependabot の YAML、および生成された robots.txt・サイトマップ・canonical をローカルで確認した。
+
+`npm ci` と `npm audit --audit-level=high` は、この環境から npm レジストリを名前解決できず `getaddrinfo ENOTFOUND registry.npmjs.org` で終了した。GitHub Actions の実行結果と Cloudflare アカウントの workers.dev サブドメインは未確認。

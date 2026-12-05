@@ -19,7 +19,7 @@ const { work } = Astro.props;
 const { data } = work;
 const { Content } = await render(work);
 const { data: { handle } } = await getAbout();
-const date = data.date.toISOString().slice(0, 10);
+const { date } = data;
 const alt = data.thumbnailAlt ?? data.title;
 const thumbnail = data.thumbnail && await getImage({
   src: data.thumbnail,

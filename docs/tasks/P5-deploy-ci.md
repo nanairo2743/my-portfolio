@@ -1,6 +1,6 @@
 # P5 デプロイ設定と CI
 
-状態: 完了（未コミット）
+状態: 完了
 
 ## 目的
 Cloudflare Workers Static Assets で公開できるようにし、GitHub Actions で品質検査を自動化する。

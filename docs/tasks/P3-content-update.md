@@ -85,3 +85,8 @@ html, css, javascript, typescript, react, vite, astro, python, c, java, unity, g
 - [ ] `npm run build` / `npm run check` / `npm run lint` が通る
 - [ ] `dist/works/` に上記 5 作品のページが生成される
 - [ ] `grep -r "福光\|502-\|GPA\|インターン\|nextjs" src/content` がヒットしない
+
+## 表示の調整（P1 確認時に Claude が見つけたもの）
+- Experiences が時系列順に並んでいない。Jobs と同じく **開始日の新しい順** にソートする（Awards も新しい順）。
+- 作品一覧は `featured` を先、その中で日付の新しい順。
+- 旧データ由来の表記（「入学」「参加」などの語尾）は上の表の文言に合わせて置き換える。

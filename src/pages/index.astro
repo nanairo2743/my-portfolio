@@ -4,7 +4,6 @@ import DatedItem from "../components/DatedItem.astro";
 import ExternalLink from "../components/ExternalLink.astro";
 import Hero from "../components/Hero.astro";
 import Icon from "../components/Icon.astro";
-import LifeGallery from "../components/LifeGallery.astro";
 import Pictogram from "../components/Pictogram.astro";
 import WorkCard from "../components/WorkCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
@@ -13,7 +12,7 @@ import { icons } from "../lib/icons";
 import { getAbout } from "../lib/profile";
 import { getPublishedWorks } from "../lib/works";
 
-const [about, links, awards, skills, works, jobs, experiences, life] = await Promise.all([
+const [about, links, awards, skills, works, jobs, experiences] = await Promise.all([
   getAbout(),
   getCollection("links"),
   getCollection("awards"),
@@ -21,7 +20,6 @@ const [about, links, awards, skills, works, jobs, experiences, life] = await Pro
   getPublishedWorks(),
   getCollection("jobs"),
   getCollection("experiences"),
-  getCollection("life"),
 ]);
 
 awards.sort((a, b) => b.data.date.localeCompare(a.data.date));
@@ -125,9 +123,6 @@ const { Content } = await render(about);
     </div>
   </SectionLayout>
 
-  <SectionLayout id="life" title="Life">
-    <LifeGallery groups={life} />
-  </SectionLayout>
 </BaseLayout>
 
 <style>

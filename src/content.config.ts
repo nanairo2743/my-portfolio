@@ -82,14 +82,4 @@ const experiences = defineCollection({
   }),
 });
 
-const life = defineCollection({
-  loader: file("src/content/profile/life.yaml"),
-  schema: ({ image }) => z.object({
-    id: z.enum(["travel", "motorcycle", "food", "training"]),
-    title: text,
-    description: text,
-    photos: z.array(z.object({ src: image(), alt: text, caption: text })),
-  }),
-});
-
-export const collections = { works, about, links, skills, awards, jobs, experiences, life };
+export const collections = { works, about, links, skills, awards, jobs, experiences };

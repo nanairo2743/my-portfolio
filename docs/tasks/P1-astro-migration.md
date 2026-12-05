@@ -1,6 +1,6 @@
 # P1 Astro への移行とコンテンツ層の作成（roadmap の P1 + P2）
 
-状態: 未着手
+状態: 完了（未コミット）
 
 ## 目的
 `legacy/`（旧 Vite + React 版、動かない箇所あり）を、リポジトリ直下の Astro 静的サイトとして作り直す。
@@ -56,12 +56,12 @@
 - 依存パッケージの追加・更新、コミット
 
 ## 受け入れ条件
-- [ ] `npm run build` / `npm run check` / `npm run lint` が通る
-- [ ] `dist/index.html`、`dist/works/utamatch/index.html`、`dist/404.html` が生成される
-- [ ] `grep -L 'src=' ` 相当の確認で、`dist/**/*.html` に src 無しの `<script>` が無い
-- [ ] `dist/_headers` が存在する
-- [ ] `src/` 内のコンポーネントに経歴・作品の文言がハードコードされていない（すべて `src/content/` から読む）
-- [ ] `src/content/` に住所・GPA が含まれていない
+- [x] `npm run build` / `npm run check` / `npm run lint` が通る
+- [x] `dist/index.html`、`dist/works/utamatch/index.html`、`dist/404.html` が生成される
+- [x] 生成された全 HTML を解析し、`<script>` が実在する外部ファイルを `src` で参照していることを確認
+- [x] `dist/_headers` が存在する
+- [x] `src/` 内のコンポーネントに経歴・作品の文言がハードコードされていない（すべて `src/content/` から読む）
+- [x] `src/content/` に住所・GPA が含まれていない
 
 ## 報告してほしいこと
 - 作成したファイルの構成と要点

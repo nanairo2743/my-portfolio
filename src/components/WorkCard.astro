@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { categoryLabels } from "../lib/works";
+import TechList from "./TechList.astro";
+
+interface Props {
+  work: CollectionEntry<"works">;
+}
+
+const { id, data } = Astro.props.work;
+const date = data.date.toISOString().slice(0, 10);
+---
+
+<article>
+  {data.thumbnail && (
+    <Image
+      class="thumbnail"
+      src={data.thumbnail}
+      alt={data.thumbnailAlt ?? data.title}
+      width={640}
+    />
+  )}
+  <div class="content">
+    <p class="meta">
+      <span>{categoryLabels[data.category]}</span>
+      <time datetime={date}>{date}</time>
+    </p>
+    <h3><a href={`/works/${encodeURIComponent(id)}/`}>{data.title}</a></h3>
+    <p>{data.summary}</p>
+    {data.award && <p class="award">{data.award}</p>}
+    <TechList techs={data.techs} />
+  </div>
+</article>
+
+<style>
+  article {
+    position: relative;
+    block-size: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  article:hover,
+  article:focus-within {
+    border-color: var(--color-accent);
+  }
+
+  .thumbnail {
+    inline-size: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-start-start-radius: calc(var(--radius) - 1px);
+    border-start-end-radius: calc(var(--radius) - 1px);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .content {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  h3 {
+    font-size: var(--font-large);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    color: var(--color-muted);
+    font-size: var(--font-small);
+  }
+
+  .award {
+    color: var(--color-accent);
+    font-size: var(--font-small);
+  }
+</style>

@@ -1,0 +1,22 @@
+- id: high-school
+  description: 岐阜県立岐阜商業高校入学
+  start: "2019-04"
+  end: "2022-03"
+  overview: 情報科学科
+- id: bookkeeping
+  description: 日商簿記2級合格
+  start: "2021-03"
+  end: "2021-03"
+- id: information-technology-engineer
+  description: 基本情報技術者試験合格
+  start: "2021-04"
+  end: "2021-04"
+- id: ait
+  description: 愛知工業大学 入学
+  organization: AIT
+  start: "2022-04"
+  overview: 情報科学部 情報科学科 コンピューターシステム専攻
+- id: kaji-lab
+  description: 梶研究室 参加
+  organization: 梶研
+  start: "2024-05"

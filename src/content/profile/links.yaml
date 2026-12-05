@@ -1,0 +1,12 @@
+- id: x
+  iconKey: x
+  name: '@FAFGjWrsNovDqlJ'
+  url: https://x.com/FAFGjWrsNovDqlJ
+- id: github
+  iconKey: github
+  name: '@nanairo2743'
+  url: https://github.com/nanairo2743
+- id: email
+  iconKey: mailbox.org
+  name: nanairo2743@gmail.com
+  url: mailto:nanairo2743@gmail.com

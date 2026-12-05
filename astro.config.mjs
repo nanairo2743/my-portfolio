@@ -27,7 +27,7 @@ const externalLinks = {
 
 export default defineConfig({
   // TODO: カスタムドメインを決めたら変更する。
-  site: "https://nanairo-portfolio.nanairo2743.workers.dev",
+  site: "https://nanairo-portfolio.pfos-api.workers.dev",
   output: "static",
   integrations: [sitemap()],
   markdown: {

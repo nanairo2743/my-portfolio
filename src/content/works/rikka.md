@@ -8,6 +8,8 @@ featured: true
 links:
   - label: GitHub リポジトリ
     url: https://github.com/kajiLabTeam/rikka
+thumbnail: ../../assets/works/rikka.png
+thumbnailAlt: フロアマップに重ねた rikka のパーティクルフィルタによる推定軌跡
 ---
 
 ## 概要

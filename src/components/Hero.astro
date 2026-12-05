@@ -1,0 +1,136 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import portrait from "../assets/photos/profile-uluru.jpg";
+import uluru from "../assets/photos/uluru.jpg";
+import ContactLinks from "./ContactLinks.astro";
+
+interface Props {
+  profile: CollectionEntry<"about">["data"];
+  links: CollectionEntry<"links">[];
+}
+
+const { profile: { name, handle, tagline, affiliation }, links } = Astro.props;
+---
+
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <Image
+    class="landscape"
+    src={uluru}
+    alt=""
+    format="webp"
+    widths={[480, 768, 1024]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+  <div class="hero-inner">
+    <Image class="portrait" src={portrait} alt={`ウルルの前でピースする${name}`}
+      width={416} format="webp" loading="eager" />
+    <div class="identity">
+      <h1 id="hero-title">{name}</h1>
+      <p class="handle">{handle}</p>
+      <p class="tagline">{tagline}</p>
+      <p class="affiliation">{affiliation}</p>
+      <ContactLinks links={links} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: center;
+    min-block-size: 36rem;
+    min-block-size: clamp(30rem, 72svh, 45rem);
+    padding: calc(var(--header-height) + var(--space-5)) var(--gutter) var(--space-7);
+    color: var(--hero-text);
+    background: var(--hero-bg);
+    --contact-bg: rgb(12 21 35 / 46%);
+    --contact-border: rgb(255 255 255 / 48%);
+    --contact-hover: rgb(255 255 255 / 23%);
+  }
+
+  .landscape,
+  .hero::after {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .landscape {
+    z-index: -2;
+    object-fit: cover;
+    object-position: center 55%;
+  }
+
+  .hero::after {
+    content: "";
+    z-index: -1;
+    background: linear-gradient(110deg, rgb(10 18 31 / 78%), rgb(10 18 31 / 65%));
+  }
+
+  .hero-inner {
+    display: flex;
+    align-items: center;
+    gap: clamp(var(--space-5), 5vw, 4.5rem);
+    inline-size: min(100%, 64rem);
+    margin-inline: auto;
+  }
+
+  .portrait {
+    inline-size: clamp(9rem, 19vw, 13rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 42%;
+    border: 3px solid rgb(255 255 255 / 80%);
+    border-radius: 50%;
+    box-shadow: var(--shadow-card);
+  }
+
+  .identity {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 5.6vw, 4.25rem);
+    letter-spacing: 0.04em;
+  }
+
+  .handle {
+    color: var(--hero-muted);
+    letter-spacing: 0.09em;
+  }
+
+  .tagline {
+    margin-block-start: var(--space-2);
+    font-size: clamp(1rem, 1.8vw, var(--font-large));
+    font-weight: 600;
+  }
+
+  .affiliation {
+    margin-block-end: var(--space-3);
+    color: var(--hero-muted);
+    font-size: var(--font-small);
+  }
+
+  @media (max-width: 45rem) {
+    .hero {
+      min-block-size: 75svh;
+    }
+
+    .hero-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .identity {
+      justify-items: center;
+    }
+  }
+</style>

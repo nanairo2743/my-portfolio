@@ -14,13 +14,9 @@ const icon = icons[iconKey];
   role={decorative ? undefined : "img"} aria-label={decorative ? undefined : icon.name}
   title={decorative ? undefined : icon.name}
 >
-  {"icon" in icon ? (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={icon.icon.path} />
-    </svg>
-  ) : (
-    <span class="badge" aria-hidden="true">{icon.badge}</span>
-  )}
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d={icon.icon.path} />
+  </svg>
 </span>
 
 <style>
@@ -35,15 +31,5 @@ const icon = icons[iconKey];
   svg {
     inline-size: 100%;
     block-size: 100%;
-  }
-
-  .badge {
-    display: grid;
-    inline-size: 100%;
-    place-items: center;
-    border: 1px solid currentColor;
-    border-radius: var(--space-1);
-    font-size: var(--font-small);
-    line-height: 1;
   }
 </style>

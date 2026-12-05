@@ -8,6 +8,8 @@ award: 技育CAMPキャラバン 企業賞
 links:
   - label: 受賞の告知
     url: https://x.com/geek_pjt/status/1725814437653938213
+thumbnail: ../../assets/works/mahjong-sensing.webp
+thumbnailAlt: 麻雀卓の牌をカメラとセンサで読み取るイメージ
 ---
 
 ## 概要

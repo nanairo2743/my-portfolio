@@ -6,6 +6,11 @@
   --color-muted: #52606b;
   --color-border: #d3dbe2;
   --color-accent: #175c9f;
+  --color-tint: #e8f1fa;
+  --hero-bg: #101b2c;
+  --hero-text: #fff;
+  --hero-muted: #e1eaf4;
+  --shadow-card: 0 4px 14px rgb(20 35 53 / 10%);
   --color-header: rgb(255 255 255 / 78%);
   --font-body: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic", sans-serif;
   --font-small: 0.875rem;
@@ -34,6 +39,8 @@
     --color-muted: #aebbc6;
     --color-border: #48535e;
     --color-accent: #92c5ff;
+    --color-tint: #263648;
+    --shadow-card: 0 4px 14px rgb(0 0 0 / 22%);
     --color-header: rgb(20 23 27 / 82%);
   }
 }

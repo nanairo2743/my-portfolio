@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ExternalLink from "./ExternalLink.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  links: CollectionEntry<"links">[];
+}
+
+const { links } = Astro.props;
+const contactOrder = ["github", "x", "mailbox.org"] as const;
+---
+
+<ul aria-label="連絡先" role="list">
+  {contactOrder.map((iconKey) => {
+    const link = links.find(({ data }) => data.iconKey === iconKey);
+    if (!link) return null;
+
+    const { url } = link.data;
+    const icon = <Icon iconKey={iconKey} />;
+    return (
+      <li>
+        {iconKey === "mailbox.org" ? <a href={url}>{icon}</a> : <ExternalLink href={url}>{icon}</ExternalLink>}
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  ul {
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li :global(a) {
+    display: grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    color: inherit;
+    background: var(--contact-bg, var(--color-surface));
+    border: 1px solid var(--contact-border, var(--color-border));
+    border-radius: 50%;
+  }
+
+  li :global(a:hover) {
+    background: var(--contact-hover, var(--color-tint));
+    border-color: currentColor;
+  }
+
+  li :global(a:focus-visible) {
+    outline-color: currentColor;
+  }
+</style>

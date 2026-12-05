@@ -1,0 +1,32 @@
+---
+const paths = {
+  school: "M2 9l10-5 10 5-10 5-10-5zm4 2v5c3 3 9 3 12 0v-5",
+  research: "M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8",
+  pin: "M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0zm-7 2a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  calendar: "M4 6h16v15H4zm0 5h16M8 3v5m8-5v5",
+  heart: "M12 20 4 12a5 5 0 0 1 8-6 5 5 0 0 1 8 6z",
+  training: "M7 12h10M2 10v4m3-7v10m14-10v10m3-7v4",
+  hackathon: "M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16",
+  conference: "M4 4h16v12H4zm8 12v5m-4 0h8M8 9h8m-8 3h5",
+  personal: "M4 7h6l2 2h8v11H4z",
+} as const;
+
+interface Props {
+  name: keyof typeof paths;
+}
+
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[name]} />
+</svg>
+
+<style>
+  svg {
+    inline-size: var(--icon-size, 1.25rem);
+    block-size: var(--icon-size, 1.25rem);
+    flex: none;
+  }
+</style>

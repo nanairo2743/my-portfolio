@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { categoryLabels } from "../lib/works";
+import Pictogram from "./Pictogram.astro";
 import TechList from "./TechList.astro";
 
 interface Props {
@@ -12,18 +13,21 @@ const { id, data } = Astro.props.work;
 const { date } = data;
 ---
 
-<article>
-  {data.thumbnail && (
+<article class={data.category}>
+  {data.thumbnail ? (
     <Image
-      class="thumbnail"
+      class:list={["thumbnail", { "portrait-thumbnail": data.thumbnail.height > data.thumbnail.width }]}
       src={data.thumbnail}
       alt={data.thumbnailAlt ?? data.title}
       width={640}
+      format="webp"
     />
+  ) : (
+    <div class="thumbnail fallback" aria-hidden="true"><Pictogram name={data.category} /></div>
   )}
   <div class="content">
     <p class="meta">
-      <span>{categoryLabels[data.category]}</span>
+      <span class="category">{categoryLabels[data.category]}</span>
       <time datetime={date}>{date}</time>
     </p>
     <h3><a href={`/works/${encodeURIComponent(id)}/`}>{data.title}</a></h3>
@@ -42,6 +46,57 @@ const { date } = data;
     background: var(--color-surface);
   }
 
+  .hackathon {
+    --category-accent: #a14319;
+  }
+
+  .conference {
+    --category-accent: #6947a6;
+  }
+
+  .research {
+    --category-accent: #175c9f;
+  }
+
+  .personal {
+    --category-accent: #167052;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .hackathon {
+      --category-accent: #ffb68d;
+    }
+
+    .conference {
+      --category-accent: #d2b5ff;
+    }
+
+    .research {
+      --category-accent: #9ac9ff;
+    }
+
+    .personal {
+      --category-accent: #83ddbb;
+    }
+  }
+
+  .category {
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--space-2);
+    color: var(--category-accent);
+    background: color-mix(in srgb, var(--category-accent) 12%, var(--color-surface));
+    font-weight: 600;
+  }
+
+  .fallback {
+    --icon-size: 3rem;
+    display: grid;
+    place-items: center;
+    color: var(--category-accent);
+    background: linear-gradient(135deg, var(--color-surface),
+      color-mix(in srgb, var(--category-accent) 28%, var(--color-surface)));
+  }
+
   article:hover,
   article:focus-within {
     border-color: var(--color-accent);
@@ -49,11 +104,16 @@ const { date } = data;
 
   .thumbnail {
     inline-size: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     border-start-start-radius: calc(var(--radius) - 1px);
     border-start-end-radius: calc(var(--radius) - 1px);
     border-block-end: 1px solid var(--color-border);
+  }
+
+  .portrait-thumbnail {
+    object-fit: contain;
+    background: var(--color-tint);
   }
 
   .content {
@@ -83,6 +143,7 @@ const { date } = data;
 
   .meta {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-3);
     color: var(--color-muted);

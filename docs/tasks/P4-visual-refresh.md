@@ -1,6 +1,6 @@
 # P4 デザイン強化（写真・画像を使って寂しさを解消）と細部の修正
 
-状態: 未着手
+状態: 完了
 
 ## 目的
 公開版を見た本人から「デザインが少し寂しい」との指摘（2026-12-05）。本人の写真・研究の図・生成画像を使って、
@@ -68,13 +68,21 @@
 - 掲載文の事実関係の変更（上記の文言追加以外）。依存の追加。コミット。
 
 ## 受け入れ条件
-- [ ] `npm run build` / `npm run check` / `npm run lint` が通る（ビルドは `ASTRO_TELEMETRY_DISABLED=1`）
-- [ ] `dist/**/*.html` に src の無い `<script>` が無い
-- [ ] `src/assets/` の全 JPEG に GPS の EXIF が無い（`magick identify -verbose` で `GPS` がヒットしない）
-- [ ] 360px / 768px / 1280px で横スクロールが出ない。ライト / ダーク両方で文字が読める
-- [ ] ページの h1 は 1 つ。すべての画像に意味のある alt（装飾画像は空 alt）
+- [x] `npm run build` / `npm run check` / `npm run lint` が通る（ビルドは `ASTRO_TELEMETRY_DISABLED=1`）
+- [x] `dist/**/*.html` に src の無い `<script>` が無い
+- [x] `src/assets/` の全 JPEG に GPS の EXIF が無い（`magick identify -verbose` で `GPS` がヒットしない）
+- [x] 360px / 768px / 1280px で横スクロールが出ない。ライト / ダーク両方で文字が読める
+- [x] ページの h1 は 1 つ。すべての画像に意味のある alt（装飾画像は空 alt）
 
 ## 報告してほしいこと
 - 生成した画像と、使ったツール / プロンプト
 - 追加したスキーマのフィールド
 - 判断に迷った点
+
+## 実施結果
+
+- 画像生成ツール（ImageGen）で xDR Challenge 2025、パーティクルフィルタ可視化、麻雀センシングのイメージ画像を作成し、1280×800 の WebP として `src/assets/works/` に保存。rikka は用意済みの出力画像を使用。
+- プロフィールのスキーマに `tagline`、`affiliation`、`research`、`hobbies` を追加。Life のスキーマに `id`、`title`、`description`、`photos[].{src, alt, caption}` を定義。
+- ImageMagick でプロフィール写真と名前を合成し、1200×630 の共通 OGP 画像を作成。作品詳細では各作品のサムネイルを OGP に使用。favicon は既存の SVG を採用。
+- テレメトリーを無効にしてビルドと型検査を実行し、lint も通過。生成 HTML 7 ページのスクリプト、h1、画像の alt と、JPEG 8 枚の GPS メタデータを確認。
+- Chrome のローカル検証で全7ページを 360px・768px・1280px とライト／ダークの組み合わせで確認。42パターンで横スクロールなし。文字のコントラスト、スクロール時のヘッダー切り替え、JavaScript 無効時のヘッダー背景も確認。

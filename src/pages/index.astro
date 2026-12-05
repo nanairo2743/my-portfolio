@@ -2,7 +2,10 @@
 import { getCollection, render } from "astro:content";
 import DatedItem from "../components/DatedItem.astro";
 import ExternalLink from "../components/ExternalLink.astro";
+import Hero from "../components/Hero.astro";
 import Icon from "../components/Icon.astro";
+import LifeGallery from "../components/LifeGallery.astro";
+import Pictogram from "../components/Pictogram.astro";
 import WorkCard from "../components/WorkCard.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SectionLayout from "../layouts/SectionLayout.astro";
@@ -10,7 +13,7 @@ import { icons } from "../lib/icons";
 import { getAbout } from "../lib/profile";
 import { getPublishedWorks } from "../lib/works";
 
-const [about, links, awards, skills, works, jobs, experiences] = await Promise.all([
+const [about, links, awards, skills, works, jobs, experiences, life] = await Promise.all([
   getAbout(),
   getCollection("links"),
   getCollection("awards"),
@@ -18,19 +21,39 @@ const [about, links, awards, skills, works, jobs, experiences] = await Promise.a
   getPublishedWorks(),
   getCollection("jobs"),
   getCollection("experiences"),
+  getCollection("life"),
 ]);
 
 awards.sort((a, b) => b.data.date.localeCompare(a.data.date));
 jobs.sort((a, b) => b.data.start.localeCompare(a.data.start));
 experiences.sort((a, b) => b.data.start.localeCompare(a.data.start));
 
-const { name, handle } = about.data;
+const { name, handle, affiliation, research, hometown, birthday, hobbies } = about.data;
+const details = [
+  { icon: "school", label: "所属", value: affiliation },
+  { icon: "research", label: "研究", value: research },
+  { icon: "pin", label: "出身", value: hometown },
+  { icon: "calendar", label: "誕生日", value: birthday.toISOString().slice(0, 10).replaceAll("-", ".") },
+  { icon: "heart", label: "趣味", value: hobbies.join("・") },
+] as const;
 const { Content } = await render(about);
 ---
 
-<BaseLayout title={`${name} (${handle})`} description={`${name}（${handle}）のポートフォリオ`}>
-  <SectionLayout id="about" title={name} level={1}>
-    <div class="intro"><Content /></div>
+<BaseLayout title={`${name} (${handle})`} description={`${name}（${handle}）のポートフォリオ`} overHero>
+  <Hero profile={about.data} links={links} />
+
+  <SectionLayout id="about" title="About">
+    <div class="about">
+      <dl class="facts">
+        {details.map(({ icon, label, value }) => (
+          <div>
+            <dt><Pictogram name={icon} />{label}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="intro"><Content /></div>
+    </div>
   </SectionLayout>
 
   <SectionLayout id="links" title="Links">
@@ -67,36 +90,106 @@ const { Content } = await render(about);
     </div>
   </SectionLayout>
 
-  <SectionLayout id="jobs" title="Jobs">
-    <ul class="dated" role="list">
-      {jobs.map(({ data: { start, ...data } }) => <DatedItem date={start} {...data} ongoing />)}
-    </ul>
+  <SectionLayout id="career" title="Career">
+    <div class="career">
+      <section id="jobs" aria-labelledby="jobs-heading">
+        <h3 id="jobs-heading">Jobs</h3>
+        <ul class="dated" role="list">
+          {jobs.map(({ data: { start, ...data } }) => (
+            <DatedItem date={start} {...data} ongoing level={4} />
+          ))}
+        </ul>
+      </section>
+      <section id="experiences" aria-labelledby="experiences-heading">
+        <h3 id="experiences-heading">Experiences</h3>
+        <ul class="experiences" role="list">
+          {experiences.map(({ data }) => (
+            <li>
+              <p class="period">
+                <time datetime={data.start}>{data.start.replace("-", ".")}</time>
+                {data.end !== data.start && (
+                  <> ～ {data.end ? <time datetime={data.end}>{data.end.replace("-", ".")}</time> : "現在"}</>
+                )}
+              </p>
+              <h4>{data.description}</h4>
+              {data.organization && (
+                <p class="organization">
+                  {data.url ? <ExternalLink href={data.url}>{data.organization}</ExternalLink> : data.organization}
+                </p>
+              )}
+              {data.overview && <p>{data.overview}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   </SectionLayout>
 
-  <SectionLayout id="experiences" title="Experiences">
-    <ul class="experiences" role="list">
-      {experiences.map(({ data }) => (
-        <li>
-          <p class="period">
-            <time datetime={data.start}>{data.start.replace("-", ".")}</time>
-            {data.end !== data.start && (
-              <> ～ {data.end ? <time datetime={data.end}>{data.end.replace("-", ".")}</time> : "現在"}</>
-            )}
-          </p>
-          <h3>{data.description}</h3>
-          {data.organization && (
-            <p class="organization">
-              {data.url ? <ExternalLink href={data.url}>{data.organization}</ExternalLink> : data.organization}
-            </p>
-          )}
-          {data.overview && <p>{data.overview}</p>}
-        </li>
-      ))}
-    </ul>
+  <SectionLayout id="life" title="Life">
+    <LifeGallery groups={life} />
   </SectionLayout>
 </BaseLayout>
 
 <style>
+  .about,
+  .career {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 45rem) {
+    .about {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .career {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-7);
+    }
+  }
+
+  .facts {
+    align-self: start;
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .facts div {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+  }
+
+  .facts div + div {
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .facts dt {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .career section {
+    scroll-margin-block-start: calc(var(--header-height) + var(--space-3));
+  }
+
+  .career h3 {
+    margin-block-end: var(--space-4);
+    font-size: var(--font-large);
+  }
+
   .intro {
     max-inline-size: var(--reading-width);
     line-height: 1.9;
@@ -138,7 +231,7 @@ const { Content } = await render(about);
   }
 
   .skills li {
-    --icon-size: 2rem;
+    --icon-size: 2.25rem;
     display: grid;
     justify-items: center;
     align-content: center;
@@ -148,6 +241,7 @@ const { Content } = await render(about);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
     text-align: center;
     font-size: var(--font-small);
   }
@@ -201,7 +295,7 @@ const { Content } = await render(about);
     color: var(--color-accent);
   }
 
-  .experiences h3 {
+  .experiences h4 {
     margin-block: var(--space-1);
     font-size: var(--font-large);
   }

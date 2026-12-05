@@ -27,6 +27,7 @@ import {
   siNextdotjs,
   siNodedotjs,
   siNumpy,
+  siOpenjdk,
   siPandas,
   siPostgresql,
   siPrettier,
@@ -73,7 +74,7 @@ export const icons = {
   hono: { name: "Hono", icon: siHono },
   html: { name: "HTML", icon: siHtml5 },
   instagram: { name: "Instagram", icon: siInstagram },
-  java: { name: "Java", badge: "J" },
+  java: { name: "Java", icon: siOpenjdk },
   javascript: { name: "JavaScript", icon: siJavascript },
   jupyter: { name: "Jupyter", icon: siJupyter },
   jest: { name: "Jest", icon: siJest },
@@ -107,7 +108,10 @@ export const icons = {
   vite: { name: "Vite", icon: siVite },
   vitest: { name: "Vitest", icon: siVitest },
   x: { name: "X", icon: siX },
-  "mailbox.org": { name: "メール", badge: "@" },
+  "mailbox.org": {
+    name: "メール",
+    icon: { path: "M2 4h20v16H2zm2 2v1l8 6 8-6V6zm16 3.5-8 6-8-6V18h16z" },
+  },
   spotify: { name: "Spotify", icon: siSpotify },
 } as const;
 

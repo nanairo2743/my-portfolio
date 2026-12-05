@@ -1,0 +1,116 @@
+---
+import { Picture } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import Pictogram from "./Pictogram.astro";
+
+interface Props {
+  groups: CollectionEntry<"life">[];
+}
+
+const { groups } = Astro.props;
+const groupOrder = { travel: 0, motorcycle: 1, food: 2, training: 3 };
+const orderedGroups = groups.toSorted((a, b) => groupOrder[a.data.id] - groupOrder[b.data.id]);
+---
+
+<div class="gallery">
+  {orderedGroups.map(({ data: { id, title, description, photos } }) => (
+    <section aria-labelledby={`life-${id}`}>
+      <h3 id={`life-${id}`}>{title}</h3>
+      {photos.length ? (
+        <div class="photos">
+          {photos.map(({ src, alt, caption }) => (
+            <figure>
+              <div class="frame">
+                <Picture
+                  src={src}
+                  alt={alt}
+                  formats={["avif", "webp"]}
+                  fallbackFormat="webp"
+                  widths={[240, 400, 560, 768]}
+                  sizes="(max-width: 719px) 46vw, (max-width: 1199px) 30vw, 360px"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption>{caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <p class="note"><Pictogram name="training" />{description}</p>
+      )}
+    </section>
+  ))}
+</div>
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  h3 {
+    margin-block-end: var(--space-3);
+    font-size: var(--font-large);
+  }
+
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 45rem) {
+    .photos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .frame {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--color-tint);
+    border-radius: var(--radius);
+  }
+
+  .frame :global(img) {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-block-start: var(--space-2);
+    color: var(--color-muted);
+    font-size: var(--font-small);
+  }
+
+  .note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    inline-size: fit-content;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .note :global(svg) {
+    color: var(--color-accent);
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .frame :global(img) {
+      transition: transform 240ms ease-out;
+    }
+
+    figure:hover .frame :global(img) {
+      transform: scale(1.05);
+    }
+  }
+</style>

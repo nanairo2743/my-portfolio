@@ -3,6 +3,7 @@ import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
   date: string;
+  level?: 3 | 4;
   end?: string;
   ongoing?: boolean;
   title: string;
@@ -11,7 +12,8 @@ interface Props {
   url?: string;
 }
 
-const { date, end, ongoing, title, type, description, url } = Astro.props;
+const { level = 3, date, end, ongoing, title, type, description, url } = Astro.props;
+const Heading = level === 3 ? "h3" : "h4";
 ---
 
 <li>
@@ -19,10 +21,10 @@ const { date, end, ongoing, title, type, description, url } = Astro.props;
     <time datetime={date}>{date.replace("-", ".")}</time>
     {end ? <> ～ <time datetime={end}>{end.replace("-", ".")}</time></> : ongoing && " ～ 現在"}
   </p>
-  <h3>
+  <Heading>
     <span class="type">[{type}]</span>
     {url ? <ExternalLink href={url}>{title}</ExternalLink> : title}
-  </h3>
+  </Heading>
   {description && <p>{description}</p>}
 </li>
 
@@ -38,7 +40,8 @@ const { date, end, ongoing, title, type, description, url } = Astro.props;
     font-size: var(--font-small);
   }
 
-  h3 {
+  h3,
+  h4 {
     margin-block: var(--space-1);
     font-size: var(--font-large);
   }

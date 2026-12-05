@@ -9,6 +9,8 @@ featured: true
 links:
   - label: HCGシンポジウム2025
     url: https://www.hcg-ieice.org/hcg-symposium/2025/
+thumbnail: ../../assets/works/xdr-challenge-2025.webp
+thumbnailAlt: 博物館のフロアマップにスマートフォン、電波、カメラ、足跡と推定軌跡を重ねたイメージ
 ---
 
 ## 概要
